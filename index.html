@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=search,arrow_right_alt,warning,feedback" />
 </head>
 
 <body>
@@ -21,18 +23,72 @@
                 Halo! Ada yang mencurigakan? Tetap tenang, masukkan data dan verifikasi dalam hitungan detik.
             </p>
         </section>
-        <section class="search">
+        <section class="search-box">
             <h4>Cari Informasi</h4>
             <form action="">
                 <fieldset>
-                    <input type="text" placeholder="Masukkan Nomor Rekening / NIK / No. HP">
-                    <button>Cek</button>
-                    <label for="nomor"class="opsi-kartu">
-                        <input type="checkbox" name="nomor" id="nomor" >
-                        <span>Nomor</span>
-                    </label>
+                    <div class="search-bar">
+                        <label class="icon-search" for="search">
+                            <span class="material-symbols-outlined">
+                                search
+                            </span>
+                        </label>
+                        <input type="text" id="search" placeholder="Ketik Nomor, tautan, atau akun">
+                        <button class="btn-search">
+                            <span class="material-symbols-outlined">
+                                arrow_right_alt
+                            </span>
+                        </button>
+                    </div>
+                    <div class="search-type">
+                        <label for="semua" class="opsi-semua">
+                            <input type="checkbox" name="semua" id="semua" value="semua">
+                            <span>Semua</span>
+                        </label>
+                        <label for="nomor" class="opsi-semua">
+                            <input type="checkbox" name="nomor" id="nomor" value="nomor">
+                            <span>Nomor</span>
+                        </label>
+                        <label for="tautan" class="opsi-semua">
+                            <input type="checkbox" name="tautan" id="tautan" value="tautan">
+                            <span>Tautan</span>
+                        </label>
+                        <label for="akun" class="opsi-semua">
+                            <input type="checkbox" name="akun" id="akun" value="akun">
+                            <span>Akun</span>
+                        </label>
+                    </div>
                 </fieldset>
             </form>
+        </section>
+        <section class="search-result">
+            <p>Ayo lakukan cek data!</p>
+            <p>Hasilnya akan keluar di sini</p>
+        </section>
+        <section class="lapor-box">
+            <div class="main-content">
+                <span class="material-symbols-outlined">
+                    warning
+                </span>
+                <h2>
+                    Pernah tertipu?
+                </h2>
+                <p>
+                    Lindungi sesama dengan membagikan cerita Anda. Isi formulir pengaduan sekarang untuk menghentikan
+                    aksi pelaku penipuan.
+                </p>
+                <a href="/youtube.com">
+                    <button>
+                        <span class="material-symbols-outlined">
+                            feedback
+                        </span>
+                        <p>Berikan Laporan</p>
+                    </button>
+                </a>
+            </div>
+            <div class="">
+
+            </div>
         </section>
     </main>
 </body>
