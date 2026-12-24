@@ -1,45 +1,11 @@
-:root {
-    --outfit: 'Outfit', sans-serif;
-    --semi-bold: 600;
-    --regular: 400;
-    --neutral-color: #f5f9fd;
-    --ring-1: #04070a;   
-    --ring-2: #20415d;   
-    --ring-3: #ffc09f;   
-    --ring-4: #010f1c;   
-}
-
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-/* ===== Utility: warna ===== */
-.bg-neutral { background: var(--neutral-color); }
-.bg-ring-1  { background: var(--ring-1); }
-.bg-ring-2  { background: var(--ring-2); }
-.bg-ring-3  { background: var(--ring-3); }
-.bg-ring-4  { background: var(--ring-4); }
-.text-dark  { color: var(--ring-4); }
-
-/* ===== Utility: teks ===== */
-.font-outfit    { font-family: var(--outfit); }
-.text-sm        { font-size: 14px; }
-.fw-regular     { font-weight: var(--regular); }
-.fw-semibold    { font-weight: var(--semi-bold); }
-.leading-normal { line-height: 1.4; }
-.text-center    { text-align: center; }
-
-/* ===== Utility: bentuk & posisi ===== */
-.rounded-full { border-radius: 50%; }
-.absolute-center {
-    position: absolute;
-    inset: 0;
-    margin: auto;
-}
-
-/* ===== Komponen ===== */
 html,
 body {
     height: 100%;
@@ -73,27 +39,42 @@ body {
     width: 180px;
     height: 180px;
     background: var(--ring-2);
+    z-index: 1;
+}
+
+.ring-peach,
+.ring-black,
+.ring-peach-small,
+.ring-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: block;
 }
 
 .ring-peach {
     width: 132px;
     height: 132px;
+    z-index: 2;
 }
 
 .ring-black {
     width: 90px;
     height: 90px;
+    z-index: 3;
 }
 
 .ring-peach-small {
     width: 56px;
     height: 56px;
+    z-index: 4;
 }
 
 .ring-icon {
     width: 42px;
     height: 42px;
-    display: block;
+    z-index: 5;
 }
 
 .brand {
