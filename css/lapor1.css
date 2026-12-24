@@ -20,7 +20,6 @@ body {
     flex-direction: column;
 }
 
-/* Topbar */
 .topbar {
     width: 100%;
     padding: 14px 20px;
@@ -44,7 +43,6 @@ body {
     width: auto;
 }
 
-/* Main Content */
 .report-page {
     flex: 1;
     width: 100%;
@@ -77,7 +75,6 @@ body {
     box-shadow: 0 3px 8px rgba(32, 65, 93, 0.18);
 }
 
-/* Segitiga solid kiri ala Figma */
 .icon-btn__arrow {
     width: 0;
     height: 0;
@@ -92,7 +89,6 @@ body {
     letter-spacing: -0.01em;
 }
 
-/* Stepper */
 .stepper__label {
     font-size: 0.9rem;
     margin-bottom: 7px;
@@ -114,7 +110,6 @@ body {
     background: var(--blue);
 }
 
-/* Notice Banner */
 .notice-banner {
     padding: 12px 16px;
     overflow-wrap: break-word;
@@ -134,7 +129,6 @@ body {
     line-height: 1.38;
 }
 
-/* Form Card */
 .form-card {
     padding: 14px 16px 18px;
     display: flex;
@@ -151,7 +145,6 @@ body {
     gap: 4px;
 }
 
-/* Kategori: jarak ke chip dibuat rapat namun tetap terbaca */
 fieldset.field-group {
     gap: 0;
     margin-bottom: 4px;
@@ -168,7 +161,6 @@ fieldset.field-group .chip-group {
     margin-top: 0;
 }
 
-/* Category Chips */
 .chip-group {
     display: flex;
     flex-wrap: wrap;
@@ -199,7 +191,6 @@ fieldset.field-group .chip-group {
     color: var(--white);
 }
 
-/* Inputs */
 .input-control {
     width: 100%;
     height: 42px;
@@ -221,7 +212,6 @@ fieldset.field-group .chip-group {
     outline-offset: 1px;
 }
 
-/* Primary CTA */
 .btn-primary {
     margin-top: 4px;
     height: 48px;
@@ -235,7 +225,6 @@ fieldset.field-group .chip-group {
     transform: translateY(1px);
 }
 
-/* Bottom Navigation */
 .bottom-nav {
     position: sticky;
     bottom: 0;
@@ -273,7 +262,6 @@ fieldset.field-group .chip-group {
     background: rgba(121, 173, 220, 0.25);
 }
 
-/* Desktop / Laptop Responsif */
 @media (min-width: 768px) {
     .topbar {
         padding: 16px 32px;
@@ -331,7 +319,7 @@ fieldset.field-group .chip-group {
         padding: 7px 14px;
         font-size: 0.875rem;
     }
-    
+
     .btn-primary {
         max-width: 320px;
         align-self: center;
