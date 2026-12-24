@@ -1,18 +1,48 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
-
 :root {
     --outfit: 'Outfit', sans-serif;
-    --extra-light: 200;
-    --medium: 500;
     --semi-bold: 600;
     --regular: 400;
-    --primary-color: #092236;
-    --secondary-color: #406A8F;
-    --alternative-color: #FFEE93;
     --neutral-color: #f5f9fd;
-    --no-color: #FFFFFF;
-    --warning-color: #FF4F4F;
-    --shadow-1: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    --ring-1: #04070a;   
+    --ring-2: #20415d;   
+    --ring-3: #ffc09f;   
+    --ring-4: #010f1c;   
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== Utility: warna ===== */
+.bg-neutral { background: var(--neutral-color); }
+.bg-ring-1  { background: var(--ring-1); }
+.bg-ring-2  { background: var(--ring-2); }
+.bg-ring-3  { background: var(--ring-3); }
+.bg-ring-4  { background: var(--ring-4); }
+.text-dark  { color: var(--ring-4); }
+
+/* ===== Utility: teks ===== */
+.font-outfit    { font-family: var(--outfit); }
+.text-sm        { font-size: 14px; }
+.fw-regular     { font-weight: var(--regular); }
+.fw-semibold    { font-weight: var(--semi-bold); }
+.leading-normal { line-height: 1.4; }
+.text-center    { text-align: center; }
+
+/* ===== Utility: bentuk & posisi ===== */
+.rounded-full { border-radius: 50%; }
+.absolute-center {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+}
+
+/* ===== Komponen ===== */
+html,
+body {
+    height: 100%;
 }
 
 .splash {
@@ -21,33 +51,25 @@
     max-width: 412px;
     min-height: 100vh;
     margin: 0 auto;
-    background: var(--bg);
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
 .ring-blue {
-    position: absolute;
-    top: 21.4%;
-    left: 50%;
-    transform: translateX(-50%);
+    position: relative;
+    flex-shrink: 0;
+    margin: 21.4vh auto 0;
     width: 232px;
     height: 232px;
-    border-radius: 50%;
-    background: var(--ring-1);
 }
 
-.ring-blue::before,
-.ring-peach,
-.ring-black,
-.ring-peach-small {
+.ring-blue::before {
     content: "";
     position: absolute;
     inset: 0;
     margin: auto;
     border-radius: 50%;
-}
-
-.ring-blue::before {
     width: 180px;
     height: 180px;
     background: var(--ring-2);
@@ -56,68 +78,39 @@
 .ring-peach {
     width: 132px;
     height: 132px;
-    background: var(--ring-3);
 }
 
 .ring-black {
     width: 90px;
     height: 90px;
-    background: var(--ring-4);
 }
 
 .ring-peach-small {
     width: 56px;
     height: 56px;
-    background: var(--ring-3);
 }
 
 .ring-icon {
-    position: absolute;
-    inset: 0;
-    margin: auto;
     width: 42px;
     height: 42px;
-}
-
-.icon__shield {
-    fill: var(--ring-4);
+    display: block;
 }
 
 .brand {
-    position: absolute;
-    bottom: 13%;
-    left: 0%;
-    right: 0%;
-    padding: 0 24px;
-    text-align: center;
+    margin-top: auto;
+    margin-bottom: 13vh;
+    padding: 24px 24px 0;
 }
 
-.brand__name {
-    position: relative;
-    display: inline-block;
-    font-weight: 600;
-    font-size: 48px;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--brand);
-}
-
-.brand__name::after {
-    content: "";
-    position: absolute;
-    top: -2px;
-    right: -20px;
-    width: 16px;
-    height: 16px;
-    border: 3px solid var(--ring-3);
-    border-radius: 50%;
+.brand__logo {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    transform: translateX(15%);
 }
 
 .brand__tagline {
     max-width: 280px;
     margin: 8px auto 0;
-    font-size: 14px;
-    line-height: 1.4;
-    font-weight: 400;
-    color: var(--text);
 }
