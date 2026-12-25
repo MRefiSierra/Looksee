@@ -1,0 +1,104 @@
+.step3-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.step3-stack .form-card {
+    padding: 18px 16px 20px;
+    gap: 16px;
+}
+
+.chip-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.choice-chip {
+    width: 100%;
+    min-height: 40px;
+    padding: 7px 6px;
+    border-radius: 7px;
+    border: 1.5px solid var(--ring-4);
+    background: var(--white);
+    color: var(--ring-4);
+    font-size: 0.78rem;
+    font-weight: var(--medium);
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.choice-chip:hover {
+    background: rgba(121, 173, 220, 0.14);
+}
+
+.choice-chip.is-selected {
+    background: var(--primary);
+    border: 1.5px solid var(--ring-4);
+    color: var(--white);
+    font-weight: var(--semi-bold);
+}
+
+.inline-add {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.add-btn {
+    height: 42px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 7px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 4px 8px -2px rgba(32, 65, 93, 0.25);
+}
+
+.add-btn:active {
+    transform: translateY(1px);
+}
+
+.step3-stack .btn-primary {
+    margin-top: 8px;
+    width: 100%;
+    max-width: 320px;
+    align-self: center;
+}
+
+@media (min-width: 768px) {
+    .step3-stack {
+        gap: 24px;
+    }
+
+    .step3-stack .form-card {
+        padding: 22px 24px 24px;
+        gap: 18px;
+    }
+
+    .chip-grid {
+        gap: 10px;
+    }
+
+    .choice-chip {
+        min-height: 42px;
+        padding: 8px 12px;
+        font-size: 0.92rem;
+    }
+
+    .step3-stack .btn-primary {
+        margin-top: 12px;
+        width: 100%;
+        max-width: 340px;
+        align-self: center;
+    }
+}
