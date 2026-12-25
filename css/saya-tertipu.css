@@ -58,6 +58,7 @@ a {
     display: flex;
 }
 
+
 body {
     background-color: var(--neutral-color);
     font-family: var(--outfit);
