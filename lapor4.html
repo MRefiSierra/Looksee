@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Looksee - Lapor Penipuan (Langkah 4)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/utility.css">
+    <link rel="stylesheet" href="css/lapor4.css">
+</head>
+<body class="bg-neutral font-outfit text-dark">
+    <div class="app-shell">
+        <!-- Topbar -->
+        <header class="topbar bg-white">
+            <div class="topbar__brand">
+                <img src="img/Brand.png" alt="Looksee" class="topbar__logo">
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="report-page">
+            <div class="page-head">
+                <a href="lapor3.html" class="icon-btn bg-primary rounded-full" aria-label="Kembali ke langkah 3">
+                    <span class="icon-btn__arrow" aria-hidden="true"></span>
+                </a>
+                <h1 class="page-head__title text-navy fw-bold">Lapor Penipuan</h1>
+            </div>
+
+            <!-- Stepper -->
+            <section class="stepper" aria-label="Progres laporan">
+                <p class="stepper__label text-navy fw-semibold">Langkah 4 dari 4</p>
+                <div class="stepper__track">
+                    <span class="stepper__seg is-active"></span>
+                    <span class="stepper__seg is-active"></span>
+                    <span class="stepper__seg is-active"></span>
+                    <span class="stepper__seg is-active"></span>
+                </div>
+            </section>
+
+            <form id="reportStep4Form" class="step4-stack" novalidate>
+                <!-- Kartu Ringkasan -->
+                <section class="form-card bg-white rounded-lg shadow-card review-card" aria-labelledby="reviewHeading">
+                    <h2 id="reviewHeading" class="review-card__title text-navy fw-bold">Tinjau laporanmu</h2>
+
+                    <dl class="review-list">
+                        <div class="review-row">
+                            <dt class="review-row__label text-navy fw-medium">Objek</dt>
+                            <dd id="reviewObjek" class="review-row__value text-dark fw-semibold">Nomor: +62 888-4567-8910</dd>
+                        </div>
+                        <div class="review-row">
+                            <dt class="review-row__label text-navy fw-medium">Modus</dt>
+                            <dd id="reviewModus" class="review-row__value text-dark fw-semibold">Belanja online</dd>
+                        </div>
+                        <div class="review-row">
+                            <dt class="review-row__label text-navy fw-medium">Bukti</dt>
+                            <dd id="reviewBukti" class="review-row__value text-dark fw-semibold">2 foto</dd>
+                        </div>
+                        <div class="review-row">
+                            <dt class="review-row__label text-navy fw-medium">Pelapor</dt>
+                            <dd id="reviewPelapor" class="review-row__value text-dark fw-semibold">Anonim</dd>
+                        </div>
+                        <div class="review-row">
+                            <dt class="review-row__label text-navy fw-medium">Tag</dt>
+                            <dd id="reviewTag" class="review-row__value text-dark fw-semibold">Mengaku CS</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <!-- Info Setelah Dikirim -->
+                <aside class="notice-banner bg-yellow rounded-md shadow-card" role="note">
+                    <h2 class="notice-banner__title text-base fw-bold">Setelah dikirim</h2>
+                    <p class="notice-banner__text text-sm">
+                        Status naik jika ada laporan independen lain. Pihak yang dilaporkan dapat menyanggah dan laporan ditinjau ulang
+                    </p>
+                </aside>
+
+                <!-- Konfirmasi Pernyataan -->
+                <label class="consent-card bg-yellow rounded-md shadow-card" for="pernyataanCheck">
+                    <input type="checkbox" id="pernyataanCheck" class="consent-card__input" required>
+                    <span class="consent-card__box" aria-hidden="true"></span>
+                    <span class="consent-card__text text-sm">
+                        Laporan ini sesuai pengalaman saya dan dapat dipertanggungjawabkan serta informasi pribadi sudah disensor sesuai ketentuan
+                    </span>
+                </label>
+
+                <!-- Aksi -->
+                <div class="step4-actions">
+                    <a href="lapor5.html" class="btn-outline bg-white text-navy fw-semibold">Edit laporan</a>
+                    <button type="submit" id="kirimLaporanBtn" class="btn-primary bg-primary text-white text-base fw-semibold">
+                        Kirim laporan
+                    </button>
+                </div>
+
+                <p id="submitStatus" class="submit-status text-sm text-navy" role="status" aria-live="polite"></p>
+            </form>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav bg-white" aria-label="Navigasi utama">
+            <a href="index.html" class="nav-item">
+                <img src="img/beranda.png" alt="" class="nav-item__icon">
+                <span class="text-xs fw-medium">Beranda</span>
+            </a>
+            <a href="lapor1.html" class="nav-item is-active" aria-current="page">
+                <img src="img/lapor.png" alt="" class="nav-item__icon">
+                <span class="text-xs fw-medium">Lapor</span>
+            </a>
+            <a href="galeri.html" class="nav-item">
+                <img src="img/galeri.png" alt="" class="nav-item__icon">
+                <span class="text-xs fw-medium">Galeri</span>
+            </a>
+            <a href="tertipu.html" class="nav-item">
+                <img src="img/sayatertipu.png" alt="" class="nav-item__icon">
+                <span class="text-xs fw-medium">Saya tertipu</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        const form = document.getElementById('reportStep4Form');
+        const checkbox = document.getElementById('pernyataanCheck');
+        const statusEl = document.getElementById('submitStatus');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!checkbox.checked) {
+                statusEl.textContent = 'Centang pernyataan konfirmasi terlebih dahulu sebelum mengirim laporan.';
+                checkbox.focus();
+                return;
+            }
+            statusEl.textContent = 'Laporan siap dikirim (integrasi penyimpanan/API dapat dihubungkan di tahap berikutnya).';
+        });
+    </script>
+</body>
+</html>
