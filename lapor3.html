@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +10,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/utility.css">
     <link rel="stylesheet" href="css/lapor3.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=search,arrow_right_alt,warning,feedback,info,home,view_apps,support_agent" />
+
 </head>
+
 <body class="bg-neutral font-outfit text-dark">
     <div class="app-shell">
         <header class="topbar bg-white">
@@ -18,7 +23,7 @@
             </div>
         </header>
 
-        <main class="report-page">
+        <main class="report-page" style="padding-bottom: 110px;">
             <div class="page-head">
                 <a href="lapor2.html" class="icon-btn bg-primary rounded-full" aria-label="Kembali ke langkah 2">
                     <span class="icon-btn__arrow" aria-hidden="true"></span>
@@ -40,25 +45,14 @@
                 <section class="form-card bg-white rounded-lg shadow-card">
                     <div class="field-group">
                         <label for="jenisModus" class="field-label text-navy fw-semibold">Jenis modus</label>
-                        <input
-                            type="text"
-                            id="jenisModus"
-                            name="jenisModus"
-                            class="input-control"
-                            placeholder="Cth: Belanja online, Investasi, Tautan palsu"
-                        >
+                        <input type="text" id="jenisModus" name="jenisModus" class="input-control"
+                            placeholder="Cth: Belanja online, Investasi, Tautan palsu">
                     </div>
 
                     <div class="field-group">
                         <label for="tanggalKejadian" class="field-label text-navy fw-semibold">Tanggal kejadian</label>
-                        <input
-                            type="text"
-                            id="tanggalKejadian"
-                            name="tanggalKejadian"
-                            class="input-control"
-                            placeholder="DD/MM/YYYY"
-                            inputmode="numeric"
-                        >
+                        <input type="text" id="tanggalKejadian" name="tanggalKejadian" class="input-control"
+                            placeholder="DD/MM/YYYY" inputmode="numeric">
                     </div>
                 </section>
 
@@ -69,23 +63,26 @@
                         </h2>
 
                         <div id="kerugianChips" class="chip-grid" role="group" aria-label="Pilihan kerugian">
-                            <button type="button" class="choice-chip is-selected" data-value="Tidak ada" aria-pressed="true">Tidak ada</button>
-                            <button type="button" class="choice-chip" data-value="Uang" aria-pressed="false">Uang</button>
-                            <button type="button" class="choice-chip" data-value="Akun/Data" aria-pressed="false">Akun/Data</button>
-                            <button type="button" class="choice-chip" data-value="Reputasi" aria-pressed="false">Reputasi</button>
-                            <button type="button" class="choice-chip" data-value="Barang" aria-pressed="false">Barang</button>
-                            <button type="button" class="choice-chip" data-value="Beban trauma" aria-pressed="false">Beban trauma</button>
+                            <button type="button" class="choice-chip is-selected" data-value="Tidak ada"
+                                aria-pressed="true">Tidak ada</button>
+                            <button type="button" class="choice-chip" data-value="Uang"
+                                aria-pressed="false">Uang</button>
+                            <button type="button" class="choice-chip" data-value="Akun/Data"
+                                aria-pressed="false">Akun/Data</button>
+                            <button type="button" class="choice-chip" data-value="Reputasi"
+                                aria-pressed="false">Reputasi</button>
+                            <button type="button" class="choice-chip" data-value="Barang"
+                                aria-pressed="false">Barang</button>
+                            <button type="button" class="choice-chip" data-value="Beban trauma"
+                                aria-pressed="false">Beban trauma</button>
                         </div>
 
                         <div class="inline-add">
                             <label for="kerugianLainInput" class="sr-only">Ketik kerugian lain</label>
-                            <input
-                                type="text"
-                                id="kerugianLainInput"
-                                class="input-control"
-                                placeholder="Ketik kerugian lain"
-                            >
-                            <button type="button" id="tambahKerugianBtn" class="add-btn bg-primary text-white fw-semibold">
+                            <input type="text" id="kerugianLainInput" class="input-control"
+                                placeholder="Ketik kerugian lain">
+                            <button type="button" id="tambahKerugianBtn"
+                                class="add-btn bg-primary text-white fw-semibold">
                                 +Tambah
                             </button>
                         </div>
@@ -98,26 +95,29 @@
                             Tag untuk pelaku <span class="fw-normal">(Opsional)</span>
                         </h2>
                         <p class="field-helper text-navy">
-                            Pilih atau tulis tag yang menggambarkan perilakunya, bukan label vonis seperti &ldquo;penipu&rdquo;
+                            Pilih atau tulis tag yang menggambarkan perilakunya, bukan label vonis seperti
+                            &ldquo;penipu&rdquo;
                         </p>
 
                         <div id="tagChips" class="chip-grid" role="group" aria-label="Pilihan tag pelaku">
-                            <button type="button" class="choice-chip is-selected" data-value="Mengaku CS" aria-pressed="true">Mengaku CS</button>
-                            <button type="button" class="choice-chip" data-value="Spam telpon" aria-pressed="false">Spam telpon</button>
-                            <button type="button" class="choice-chip" data-value="Akun palsu" aria-pressed="false">Akun palsu</button>
-                            <button type="button" class="choice-chip" data-value="Hipnotis" aria-pressed="false">Hipnotis</button>
-                            <button type="button" class="choice-chip" data-value="Resi bodong" aria-pressed="false">Resi bodong</button>
-                            <button type="button" class="choice-chip" data-value="Phising" aria-pressed="false">Phising</button>
+                            <button type="button" class="choice-chip is-selected" data-value="Mengaku CS"
+                                aria-pressed="true">Mengaku CS</button>
+                            <button type="button" class="choice-chip" data-value="Spam telpon" aria-pressed="false">Spam
+                                telpon</button>
+                            <button type="button" class="choice-chip" data-value="Akun palsu" aria-pressed="false">Akun
+                                palsu</button>
+                            <button type="button" class="choice-chip" data-value="Hipnotis"
+                                aria-pressed="false">Hipnotis</button>
+                            <button type="button" class="choice-chip" data-value="Resi bodong" aria-pressed="false">Resi
+                                bodong</button>
+                            <button type="button" class="choice-chip" data-value="Phising"
+                                aria-pressed="false">Phising</button>
                         </div>
 
                         <div class="inline-add">
                             <label for="tagSendiriInput" class="sr-only">Tambah tag sendiri</label>
-                            <input
-                                type="text"
-                                id="tagSendiriInput"
-                                class="input-control"
-                                placeholder="Tambah tag sendiri"
-                            >
+                            <input type="text" id="tagSendiriInput" class="input-control"
+                                placeholder="Tambah tag sendiri">
                             <button type="button" id="tambahTagBtn" class="add-btn bg-primary text-white fw-semibold">
                                 +Tambah
                             </button>
@@ -131,23 +131,47 @@
             </form>
         </main>
 
-        <nav class="bottom-nav bg-white" aria-label="Navigasi utama">
-            <a href="index.html" class="nav-item">
-                <img src="img/beranda.png" alt="" class="nav-item__icon">
-                <span class="text-xs fw-medium">Beranda</span>
-            </a>
-            <a href="lapor1.html" class="nav-item is-active" aria-current="page">
-                <img src="img/lapor.png" alt="" class="nav-item__icon">
-                <span class="text-xs fw-medium">Lapor</span>
-            </a>
-            <a href="galeri.html" class="nav-item">
-                <img src="img/galeri.png" alt="" class="nav-item__icon">
-                <span class="text-xs fw-medium">Galeri</span>
-            </a>
-            <a href="tertipu.html" class="nav-item">
-                <img src="img/sayatertipu.png" alt="" class="nav-item__icon">
-                <span class="text-xs fw-medium">Saya tertipu</span>
-            </a>
+        <nav>
+            <div class="menu">
+                <a href="/" class="">
+                    <span class="material-symbols-outlined filled">
+                        home
+                    </span>
+                    <p>
+                        Beranda
+                    </p>
+                </a>
+            </div>
+            <div class="menu">
+                <a href="lapor1.html" class="active">
+                    <span class="material-symbols-outlined filled">
+                        feedback
+                    </span>
+                    <p>
+                        Lapor
+                    </p>
+                </a>
+            </div>
+            <div class="menu">
+                <a href="page/galeri-kuis.html" class="">
+                    <span class="material-symbols-outlined filled">
+                        view_apps
+                    </span>
+                    <p>
+                        Gallery
+                    </p>
+                </a>
+            </div>
+            <div class="menu">
+                <a href="/page/saya-tertipu.html" class="">
+                    <span class="material-symbols-outlined filled">
+                        support_agent
+                    </span>
+                    <p>
+                        Saya Tertipu
+                    </p>
+                </a>
+            </div>
         </nav>
     </div>
 
@@ -284,4 +308,5 @@
         });
     </script>
 </body>
+
 </html>

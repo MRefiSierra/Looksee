@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +10,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/utility.css">
     <link rel="stylesheet" href="css/lapor2.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=search,arrow_right_alt,warning,feedback,info,home,view_apps,support_agent" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=search,arrow_right_alt,warning,feedback,info,home,view_apps,support_agent" />
+
 </head>
+
 <body class="font-outfit">
     <div class="app-shell">
         <header class="topbar bg-white">
@@ -18,7 +25,7 @@
             </div>
         </header>
 
-        <main class="report-page">
+        <main class="report-page" style="padding-bottom: 110px;">
             <div class="page-head">
                 <a href="lapor1.html" class="icon-btn bg-primary rounded-full" aria-label="Kembali ke langkah 1">
                     <span class="icon-btn__arrow" aria-hidden="true"></span>
@@ -41,13 +48,8 @@
                     <label for="kronologi" class="field-label text-navy fw-semibold">
                         Kronologi <span class="fw-normal">(wajib)</span>
                     </label>
-                    <textarea
-                        id="kronologi"
-                        name="kronologi"
-                        class="textarea-control"
-                        placeholder="Ceritakan singkat apa yang terjadi"
-                        required
-                    ></textarea>
+                    <textarea id="kronologi" name="kronologi" class="textarea-control"
+                        placeholder="Ceritakan singkat apa yang terjadi" required></textarea>
                 </div>
 
                 <div class="field-group">
@@ -55,14 +57,7 @@
                         Bukti <span class="fw-normal">(wajib)</span>
                     </label>
                     <label for="buktiInput" class="upload-box">
-                        <input
-                            type="file"
-                            id="buktiInput"
-                            name="bukti"
-                            accept="image/*"
-                            multiple
-                            hidden
-                        >
+                        <input type="file" id="buktiInput" name="bukti" accept="image/*" multiple hidden>
                         <span class="upload-box__title">+ Tambah Gambar</span>
                         <span class="upload-box__hint">(Maks. 5 Gambar)</span>
                     </label>
@@ -75,28 +70,53 @@
                 <p class="notice-banner__text text-sm">Tutupi informasi pribadi sebelum mengunggah gambar</p>
             </aside>
 
-            <button type="submit" form="reportStep2Form" class="btn-primary bg-primary text-white text-base fw-semibold">
+            <button type="submit" form="reportStep2Form"
+                class="btn-primary bg-primary text-white text-base fw-semibold">
                 Lanjut
             </button>
         </main>
 
-        <nav class="bottom-nav bg-white" aria-label="Navigasi utama">
-            <a href="index.html" class="nav-item">
-                <img src="img/beranda.png" alt="" class="nav-item__icon">
-                <span class="text-xs fw-medium">Beranda</span>
-            </a>
-            <a href="lapor1.html" class="nav-item is-active" aria-current="page">
-                <img src="img/lapor.png" alt="" class="nav-item__icon">
-                <span class="text-xs fw-medium">Lapor</span>
-            </a>
-            <a href="galeri.html" class="nav-item">
-                <img src="img/galeri.png" alt="" class="nav-item__icon">
-                <span class="text-xs fw-medium">Galeri</span>
-            </a>
-            <a href="tertipu.html" class="nav-item">
-                <img src="img/sayatertipu.png" alt="" class="nav-item__icon">
-                <span class="text-xs fw-medium">Saya tertipu</span>
-            </a>
+        <nav>
+            <div class="menu">
+                <a href="/" class="">
+                    <span class="material-symbols-outlined filled">
+                        home
+                    </span>
+                    <p>
+                        Beranda
+                    </p>
+                </a>
+            </div>
+            <div class="menu">
+                <a href="lapor1.html" class="active">
+                    <span class="material-symbols-outlined filled">
+                        feedback
+                    </span>
+                    <p>
+                        Lapor
+                    </p>
+                </a>
+            </div>
+            <div class="menu">
+                <a href="page/galeri-kuis.html" class="">
+                    <span class="material-symbols-outlined filled">
+                        view_apps
+                    </span>
+                    <p>
+                        Gallery
+                    </p>
+                </a>
+            </div>
+            <div class="menu">
+                <a href="/page/saya-tertipu.html" class="">
+                    <span class="material-symbols-outlined filled">
+                        support_agent
+                    </span>
+                    <p>
+                        Saya Tertipu
+                    </p>
+                </a>
+            </div>
         </nav>
     </div>
 
@@ -158,4 +178,5 @@
         });
     </script>
 </body>
+
 </html>

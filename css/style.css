@@ -285,6 +285,7 @@ nav {
 
         & span {
             font-size: 3rem !important;
+            color: var(--secondary-color);
         }
     }
 

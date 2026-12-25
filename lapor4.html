@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +10,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/utility.css">
     <link rel="stylesheet" href="css/lapor4.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=search,arrow_right_alt,warning,feedback,info,home,view_apps,support_agent" />
+
 </head>
+
 <body class="bg-neutral font-outfit text-dark">
     <div class="app-shell">
         <header class="topbar bg-white">
@@ -18,7 +23,7 @@
             </div>
         </header>
 
-        <main class="report-page">
+        <main class="report-page" style="padding-bottom: 110px;">
             <div class="page-head">
                 <a href="lapor3.html" class="icon-btn bg-primary rounded-full" aria-label="Kembali ke langkah 3">
                     <span class="icon-btn__arrow" aria-hidden="true"></span>
@@ -43,7 +48,8 @@
                     <dl class="review-list">
                         <div class="review-row">
                             <dt class="review-row__label text-navy fw-medium">Objek</dt>
-                            <dd id="reviewObjek" class="review-row__value text-dark fw-semibold">Nomor: +62 888-4567-8910</dd>
+                            <dd id="reviewObjek" class="review-row__value text-dark fw-semibold">Nomor: +62
+                                888-4567-8910</dd>
                         </div>
                         <div class="review-row">
                             <dt class="review-row__label text-navy fw-medium">Modus</dt>
@@ -67,7 +73,8 @@
                 <aside class="notice-banner bg-yellow rounded-md shadow-card" role="note">
                     <h2 class="notice-banner__title text-base fw-bold">Setelah dikirim</h2>
                     <p class="notice-banner__text text-sm">
-                        Status naik jika ada laporan independen lain. Pihak yang dilaporkan dapat menyanggah dan laporan ditinjau ulang
+                        Status naik jika ada laporan independen lain. Pihak yang dilaporkan dapat menyanggah dan laporan
+                        ditinjau ulang
                     </p>
                 </aside>
 
@@ -75,13 +82,15 @@
                     <input type="checkbox" id="pernyataanCheck" class="consent-card__input" required>
                     <span class="consent-card__box" aria-hidden="true"></span>
                     <span class="consent-card__text text-sm">
-                        Laporan ini sesuai pengalaman saya dan dapat dipertanggungjawabkan serta informasi pribadi sudah disensor sesuai ketentuan
+                        Laporan ini sesuai pengalaman saya dan dapat dipertanggungjawabkan serta informasi pribadi sudah
+                        disensor sesuai ketentuan
                     </span>
                 </label>
 
                 <div class="step4-actions">
                     <a href="editlaporan.html" class="btn-outline bg-white text-navy fw-semibold">Edit laporan</a>
-                    <button type="submit" id="kirimLaporanBtn" class="btn-primary bg-primary text-white text-base fw-semibold">
+                    <button type="submit" id="kirimLaporanBtn"
+                        class="btn-primary bg-primary text-white text-base fw-semibold">
                         Kirim laporan
                     </button>
                 </div>
@@ -90,23 +99,47 @@
             </form>
         </main>
 
-        <nav class="bottom-nav bg-white" aria-label="Navigasi utama">
-            <a href="index.html" class="nav-item">
-                <img src="img/beranda.png" alt="" class="nav-item__icon">
-                <span class="text-xs fw-medium">Beranda</span>
-            </a>
-            <a href="lapor1.html" class="nav-item is-active" aria-current="page">
-                <img src="img/lapor.png" alt="" class="nav-item__icon">
-                <span class="text-xs fw-medium">Lapor</span>
-            </a>
-            <a href="galeri.html" class="nav-item">
-                <img src="img/galeri.png" alt="" class="nav-item__icon">
-                <span class="text-xs fw-medium">Galeri</span>
-            </a>
-            <a href="tertipu.html" class="nav-item">
-                <img src="img/sayatertipu.png" alt="" class="nav-item__icon">
-                <span class="text-xs fw-medium">Saya tertipu</span>
-            </a>
+        <nav>
+            <div class="menu">
+                <a href="/" class="">
+                    <span class="material-symbols-outlined filled">
+                        home
+                    </span>
+                    <p>
+                        Beranda
+                    </p>
+                </a>
+            </div>
+            <div class="menu">
+                <a href="lapor1.html" class="active">
+                    <span class="material-symbols-outlined filled">
+                        feedback
+                    </span>
+                    <p>
+                        Lapor
+                    </p>
+                </a>
+            </div>
+            <div class="menu">
+                <a href="page/galeri-kuis.html" class="">
+                    <span class="material-symbols-outlined filled">
+                        view_apps
+                    </span>
+                    <p>
+                        Gallery
+                    </p>
+                </a>
+            </div>
+            <div class="menu">
+                <a href="/page/saya-tertipu.html" class="">
+                    <span class="material-symbols-outlined filled">
+                        support_agent
+                    </span>
+                    <p>
+                        Saya Tertipu
+                    </p>
+                </a>
+            </div>
         </nav>
     </div>
 
@@ -208,4 +241,5 @@
         });
     </script>
 </body>
+
 </html>

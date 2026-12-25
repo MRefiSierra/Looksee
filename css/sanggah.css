@@ -224,7 +224,7 @@ section.form-sanggah {
             opacity: 0.5;
         }
     }
-    
+
 
     & .uraian {
         align-items: start;
@@ -295,6 +295,8 @@ nav {
 
         & span {
             font-size: 3rem !important;
+            color: var(--secondary-color);
+
         }
     }
 
