@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Looksee</title>
+    <link rel="stylesheet" href="../css/sanggah.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=search,arrow_right_alt,warning,feedback,info,home,view_apps,support_agent,person_alert,label,gpp_maybe,history,account_circle,cloud_upload" />
+</head>
+
+<body>
+    <header>
+        <img src="../img/Brand.png" alt="">
+    </header>
+    <main>
+        <section class="hero">
+            <h1>
+                Hak Sanggah dan Klarifikasi
+            </h1>
+            <p>
+                Apakah nomor, akun medsos, atau tautan Anda terdaftar keliru? Kami menjamin peninjauan fakta yang
+                objektif, transparan, dan adil.
+            </p>
+        </section>
+        <section class="form-sanggah">
+            <form action="">
+                <fieldset class="d-flex">
+                    <legend>Formulir Sanggahan</legend>
+                    <span class="desc-form">Lengkapi formulir untuk mengirimkan sanggahan</span>
+                    <div class="identitas d-flex">
+                        <label for="identitas">Identitas Objek Terlapor</label>
+                        <input type="text" name="identitas" id="identitas" placeholder="62878xxxxxxx, atau @anonymous">
+                    </div>
+                    <div class="alasan d-flex">
+                        <p>Pilih Alasan Sanggahan</p>
+                        <label for="1">
+                            <input type="radio" name="alasan" id="1">Salah paham transaksi/Masalah sudah
+                            diselesaikan
+                        </label>
+                        <label for="2">
+                            <input type="radio" name="alasan" id="2">Nomor baru beli/Hasil Recycle Provider
+                        </label>
+                        <label for="3">
+                            <input type="radio" name="alasan" id="3">Kondisi khusus lainnya
+                        </label>
+                    </div>
+                    <div class="uraian d-flex">
+                        <label for="uraian">Uraian Klarifikasi</label>
+                        <textarea name="" id="uraian" cols="auto" rows="5"
+                            placeholder="Ceritakan Klarifikasi..."></textarea>
+                        <span class="tips-uraian">Keterangan yang jelas dan lugas membantu tim analisis mempercepat
+                            verifikasi</span>
+                    </div>
+                    <div class="input-lampiran d-flex">
+                        <p>Lampirkan Bukti Pendukung</p>
+                        <label for="lampiran" class="d-flex lampiran">
+                            <input accept=".jpg, .jpeg, .png, .pdf" type="file" name="" id="lampiran">
+                            <span class="material-symbols-outlined filled">
+                                cloud_upload
+                            </span>
+                            <p>Pilih File Bukti atau Foto</p>
+                            <span class="tips-lampiran">
+                                Format JPG, PNG, atau PDF (maks 10 MB)
+                            </span>
+                        </label>
+                    </div>
+                    <div class="kontak d-flex">
+                        <label for="kontak">Kontak untuk dihubungi</label>
+                        <input type="email" id="kontak" name="kontak" placeholder="Alamat email aktif anda">
+                    </div>
+                </fieldset>
+                <button>Kirim Sanggahan</button>
+                <p class="tips-submit">Dengan mengirim, Anda menyetujui peninjauan dokumen sesuai kode etik
+                    transparansi Looksee</p>
+            </form>
+        </section>
+        <nav>
+            <div class="menu">
+                <a href="../" class="active">
+                    <span class="material-symbols-outlined filled">
+                        home
+                    </span>
+                    <p>
+                        Beranda
+                    </p>
+                </a>
+            </div>
+            <div class="menu">
+                <a href="/" class="">
+                    <span class="material-symbols-outlined filled">
+                        feedback
+                    </span>
+                    <p>
+                        Lapor
+                    </p>
+                </a>
+            </div>
+            <div class="menu">
+                <a href="galeri-kuis.html" class="">
+                    <span class="material-symbols-outlined filled">
+                        view_apps
+                    </span>
+                    <p>
+                        Gallery
+                    </p>
+                </a>
+            </div>
+            <div class="menu">
+                <a href="saya-tertipu.html" class="">
+                    <span class="material-symbols-outlined filled">
+                        support_agent
+                    </span>
+                    <p>
+                        Saya Tertipu
+                    </p>
+                </a>
+            </div>
+        </nav>
+
+</body>
+
+</html>
