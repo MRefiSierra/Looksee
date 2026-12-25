@@ -1,0 +1,18 @@
+.preview-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.preview-chip {
+    font-size: 0.78rem;
+    color: #0b2135;
+    background: rgba(121, 173, 220, 0.22);
+    border: 1px solid rgba(32, 65, 93, 0.2);
+    border-radius: 6px;
+    padding: 4px 8px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
