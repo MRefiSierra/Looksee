@@ -12,7 +12,6 @@
 </head>
 <body class="bg-neutral font-outfit text-dark">
     <div class="app-shell">
-     
         <header class="topbar bg-white">
             <div class="topbar__brand">
                 <img src="img/Brand.png" alt="Looksee" class="topbar__logo">
@@ -38,7 +37,6 @@
             </section>
 
             <form id="reportStep4Form" class="step4-stack" novalidate>
-        
                 <section class="form-card bg-white rounded-lg shadow-card review-card" aria-labelledby="reviewHeading">
                     <h2 id="reviewHeading" class="review-card__title text-navy fw-bold">Tinjau laporanmu</h2>
 
@@ -82,7 +80,7 @@
                 </label>
 
                 <div class="step4-actions">
-                    <a href="lapor5.html" class="btn-outline bg-white text-navy fw-semibold">Edit laporan</a>
+                    <a href="editlaporan.html" class="btn-outline bg-white text-navy fw-semibold">Edit laporan</a>
                     <button type="submit" id="kirimLaporanBtn" class="btn-primary bg-primary text-white text-base fw-semibold">
                         Kirim laporan
                     </button>
@@ -113,6 +111,88 @@
     </div>
 
     <script>
+        function readStorage(key) {
+            try {
+                const raw = sessionStorage.getItem(key) ?? localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : null;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function pickFirst(obj, keys) {
+            if (!obj || typeof obj !== 'object') return undefined;
+            for (const key of keys) {
+                const value = obj[key];
+                if (value !== undefined && value !== null && String(value).trim() !== '') {
+                    return value;
+                }
+            }
+            return undefined;
+        }
+
+        function formatBukti(raw) {
+            if (Array.isArray(raw)) return `${raw.length} foto`;
+            if (typeof raw === 'number') return `${raw} foto`;
+            if (typeof raw === 'string') {
+                const trimmed = raw.trim();
+                return /^\d+$/.test(trimmed) ? `${trimmed} foto` : trimmed;
+            }
+            return undefined;
+        }
+
+        function formatTag(raw) {
+            if (Array.isArray(raw)) return raw.length ? raw.join(', ') : undefined;
+            return String(raw);
+        }
+
+        function hydrateReview() {
+            const step1 = readStorage('looksee_lapor1');
+            const step2 = readStorage('looksee_lapor2');
+            const step3 = readStorage('looksee_lapor3');
+
+            console.log('Looksee storage:', { step1, step2, step3 });
+
+            const typeLabels = {
+                phone: 'Nomor',
+                url: 'Tautan',
+                social: 'Akun'
+            };
+
+            const objekEl = document.getElementById('reviewObjek');
+            const modusEl = document.getElementById('reviewModus');
+            const buktiEl = document.getElementById('reviewBukti');
+            const pelaporEl = document.getElementById('reviewPelapor');
+            const tagEl = document.getElementById('reviewTag');
+
+            const target = pickFirst(step1, ['target', 'value', 'objek']);
+            if (target) {
+                const prefix = typeLabels[step1?.targetType] || 'Objek';
+                objekEl.textContent = `${prefix}: ${target}`;
+            }
+
+            const modus = pickFirst(step3, ['modus', 'mode', 'kronologi', 'chronology', 'category'])
+                ?? pickFirst(step2, ['modus', 'category']);
+            if (modus) modusEl.textContent = String(modus);
+
+            const rawBukti = pickFirst(step2, [
+                'evidenceCount', 'filesCount', 'buktiCount', 'files', 'photos', 'bukti', 'images'
+            ]) ?? pickFirst(step3, ['evidenceCount', 'bukti']);
+            const formattedBukti = formatBukti(rawBukti);
+            if (formattedBukti) buktiEl.textContent = formattedBukti;
+
+            const pelapor = pickFirst(step2, ['reporter', 'pelapor', 'reporterName'])
+                ?? pickFirst(step3, ['reporter', 'pelapor']);
+            if (pelapor) pelaporEl.textContent = String(pelapor);
+
+            const rawTag = pickFirst(step3, [
+                'tag', 'tags', 'actorTag', 'actorTags', 'tagPelaku', 'selectedTags'
+            ]) ?? pickFirst(step2, ['tag', 'tags']);
+            if (rawTag !== undefined) tagEl.textContent = formatTag(rawTag);
+        }
+
+        hydrateReview();
+
         const form = document.getElementById('reportStep4Form');
         const checkbox = document.getElementById('pernyataanCheck');
         const statusEl = document.getElementById('submitStatus');

@@ -12,7 +12,6 @@
 </head>
 <body class="font-outfit">
     <div class="app-shell">
-      
         <header class="topbar bg-white">
             <div class="topbar__brand">
                 <img src="img/Brand.png" alt="Looksee" class="topbar__logo">
@@ -102,23 +101,59 @@
     </div>
 
     <script>
+        const STORAGE_KEY_2 = 'looksee_lapor2';
+        const kronologiInput = document.getElementById('kronologi');
         const buktiInput = document.getElementById('buktiInput');
         const previewList = document.getElementById('previewList');
+        const form2 = document.getElementById('reportStep2Form');
+
+        let selectedFiles = [];
+
+        function renderPreviews(names) {
+            previewList.innerHTML = '';
+            names.forEach((name) => {
+                const item = document.createElement('span');
+                item.className = 'preview-chip';
+                item.textContent = name;
+                previewList.appendChild(item);
+            });
+        }
+
+        const saved2 = sessionStorage.getItem(STORAGE_KEY_2);
+        if (saved2) {
+            try {
+                const data2 = JSON.parse(saved2);
+                if (data2.chronology) kronologiInput.value = data2.chronology;
+                if (Array.isArray(data2.files) && data2.files.length) {
+                    selectedFiles = data2.files;
+                    renderPreviews(selectedFiles);
+                }
+            } catch (_) {
+                sessionStorage.removeItem(STORAGE_KEY_2);
+            }
+        }
 
         buktiInput.addEventListener('change', () => {
             const files = Array.from(buktiInput.files).slice(0, 5);
-            previewList.innerHTML = '';
-
-            files.forEach((file) => {
-                const item = document.createElement('span');
-                item.className = 'preview-chip';
-                item.textContent = file.name;
-                previewList.appendChild(item);
-            });
+            selectedFiles = files.map((file) => file.name);
+            renderPreviews(selectedFiles);
         });
 
-        document.getElementById('reportStep2Form').addEventListener('submit', (e) => {
+        form2.addEventListener('submit', (e) => {
             e.preventDefault();
+
+            const fileNames = buktiInput.files.length
+                ? Array.from(buktiInput.files).slice(0, 5).map((f) => f.name)
+                : selectedFiles;
+
+            const payload2 = {
+                chronology: kronologiInput.value.trim(),
+                files: fileNames,
+                evidenceCount: fileNames.length,
+                reporter: 'Anonim'
+            };
+
+            sessionStorage.setItem(STORAGE_KEY_2, JSON.stringify(payload2));
             window.location.href = 'lapor3.html';
         });
     </script>

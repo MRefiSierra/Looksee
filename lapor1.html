@@ -113,28 +113,59 @@
     </div>
 
     <script>
+        const STORAGE_KEY = 'looksee_lapor1';
         const chips = document.querySelectorAll('.chip');
         const targetInput = document.getElementById('targetInput');
+        const channelInput = document.getElementById('channelInput');
+        const form = document.getElementById('reportStep1Form');
         const placeholders = {
             phone: 'Contoh: 0812xxxx atau +62812xxxx',
             url: 'Contoh: https://situs-mencurigakan.com',
             social: 'Contoh: @username_akun'
         };
 
+        function selectChip(type) {
+            chips.forEach((c) => {
+                const isMatch = c.dataset.targetType === type;
+                c.classList.toggle('is-active', isMatch);
+                c.setAttribute('aria-pressed', String(isMatch));
+            });
+            if (placeholders[type]) {
+                targetInput.placeholder = placeholders[type];
+            }
+        }
+
         chips.forEach((chip) => {
             chip.addEventListener('click', () => {
-                chips.forEach((c) => {
-                    c.classList.remove('is-active');
-                    c.setAttribute('aria-pressed', 'false');
-                });
-                chip.classList.add('is-active');
-                chip.setAttribute('aria-pressed', 'true');
-
-                const type = chip.dataset.targetType;
-                if (placeholders[type]) {
-                    targetInput.placeholder = placeholders[type];
-                }
+                selectChip(chip.dataset.targetType);
             });
+        });
+
+        // Muat ulang data jika pengguna kembali ke langkah 1
+        const saved = sessionStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            try {
+                const data = JSON.parse(saved);
+                if (data.targetType) selectChip(data.targetType);
+                if (data.target) targetInput.value = data.target;
+                if (data.channel) channelInput.value = data.channel;
+            } catch (_) {
+                sessionStorage.removeItem(STORAGE_KEY);
+            }
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const activeChip = document.querySelector('.chip.is-active');
+            const payload = {
+                targetType: activeChip ? activeChip.dataset.targetType : 'phone',
+                target: targetInput.value.trim(),
+                channel: channelInput.value.trim()
+            };
+
+            sessionStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            window.location.href = 'lapor2.html';
         });
     </script>
 </body>

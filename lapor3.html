@@ -12,7 +12,6 @@
 </head>
 <body class="bg-neutral font-outfit text-dark">
     <div class="app-shell">
-    
         <header class="topbar bg-white">
             <div class="topbar__brand">
                 <img src="img/Brand.png" alt="Looksee" class="topbar__logo">
@@ -38,7 +37,6 @@
             </section>
 
             <form id="reportStep3Form" class="step3-stack" novalidate>
-    
                 <section class="form-card bg-white rounded-lg shadow-card">
                     <div class="field-group">
                         <label for="jenisModus" class="field-label text-navy fw-semibold">Jenis modus</label>
@@ -154,6 +152,11 @@
     </div>
 
     <script>
+        const STORAGE_KEY_3 = 'looksee_lapor3';
+        const jenisModusInput = document.getElementById('jenisModus');
+        const tanggalKejadianInput = document.getElementById('tanggalKejadian');
+        const form3 = document.getElementById('reportStep3Form');
+
         function setupChipGroup(containerId, inputId, buttonId, exclusiveNoneValue) {
             const container = document.getElementById(containerId);
             const input = document.getElementById(inputId);
@@ -225,11 +228,58 @@
             });
         }
 
+        function getSelectedValues(containerId) {
+            return Array.from(
+                document.querySelectorAll(`#${containerId} .choice-chip.is-selected`)
+            ).map((chip) => chip.dataset.value || chip.textContent.trim());
+        }
+
         setupChipGroup('kerugianChips', 'kerugianLainInput', 'tambahKerugianBtn', 'Tidak ada');
         setupChipGroup('tagChips', 'tagSendiriInput', 'tambahTagBtn', null);
 
-        document.getElementById('reportStep3Form').addEventListener('submit', (e) => {
+        const saved3 = sessionStorage.getItem(STORAGE_KEY_3);
+        if (saved3) {
+            try {
+                const data3 = JSON.parse(saved3);
+                if (data3.modus) jenisModusInput.value = data3.modus;
+                if (data3.date) tanggalKejadianInput.value = data3.date;
+
+                if (Array.isArray(data3.losses) && data3.losses.length) {
+                    document.querySelectorAll('#kerugianChips .choice-chip').forEach((chip) => {
+                        const active = data3.losses.includes(chip.dataset.value);
+                        chip.classList.toggle('is-selected', active);
+                        chip.setAttribute('aria-pressed', String(active));
+                    });
+                }
+
+                if (Array.isArray(data3.tags) && data3.tags.length) {
+                    document.querySelectorAll('#tagChips .choice-chip').forEach((chip) => {
+                        const active = data3.tags.includes(chip.dataset.value);
+                        chip.classList.toggle('is-selected', active);
+                        chip.setAttribute('aria-pressed', String(active));
+                    });
+                }
+            } catch (_) {
+                sessionStorage.removeItem(STORAGE_KEY_3);
+            }
+        }
+
+        form3.addEventListener('submit', (e) => {
             e.preventDefault();
+
+            const losses = getSelectedValues('kerugianChips');
+            const tags = getSelectedValues('tagChips');
+
+            const payload3 = {
+                modus: jenisModusInput.value.trim(),
+                date: tanggalKejadianInput.value.trim(),
+                losses,
+                loss: losses.length ? losses.join(', ') : 'Tidak ada',
+                tags,
+                tag: tags.length ? tags.join(', ') : 'Mengaku CS'
+            };
+
+            sessionStorage.setItem(STORAGE_KEY_3, JSON.stringify(payload3));
             window.location.href = 'lapor4.html';
         });
     </script>
