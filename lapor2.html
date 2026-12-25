@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Looksee - Lapor Penipuan (Langkah 2)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/utility.css">
+    <link rel="stylesheet" href="css/lapor2.css">
+</head>
+<body class="font-outfit">
+    <div class="app-shell">
+        <header class="topbar bg-white">
+            <div class="topbar__brand">
+                <img src="img/Brand.png" alt="Looksee" class="topbar__logo">
+            </div>
+        </header>
+
+        <main class="report-page">
+            <div class="page-head">
+                <a href="lapor1.html" class="icon-btn bg-primary rounded-full" aria-label="Kembali ke langkah 1">
+                    <span class="icon-btn__arrow" aria-hidden="true"></span>
+                </a>
+                <h1 class="page-head__title text-navy fw-bold">Lapor Penipuan</h1>
+            </div>
+
+            <section class="stepper" aria-label="Progres laporan">
+                <p class="stepper__label text-navy fw-semibold">Langkah 2 dari 4</p>
+                <div class="stepper__track">
+                    <span class="stepper__seg is-active"></span>
+                    <span class="stepper__seg is-active"></span>
+                    <span class="stepper__seg"></span>
+                    <span class="stepper__seg"></span>
+                </div>
+            </section>
+
+            <form id="reportStep2Form" class="form-card bg-white rounded-lg shadow-card" novalidate>
+                <div class="field-group">
+                    <label for="kronologi" class="field-label text-navy fw-semibold">
+                        Kronologi <span class="fw-normal">(wajib)</span>
+                    </label>
+                    <textarea
+                        id="kronologi"
+                        name="kronologi"
+                        class="textarea-control"
+                        placeholder="Ceritakan singkat apa yang terjadi"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="field-group">
+                    <label for="buktiInput" class="field-label text-navy fw-semibold">
+                        Bukti <span class="fw-normal">(wajib)</span>
+                    </label>
+                    <label for="buktiInput" class="upload-box">
+                        <input
+                            type="file"
+                            id="buktiInput"
+                            name="bukti"
+                            accept="image/*"
+                            multiple
+                            hidden
+                        >
+                        <span class="upload-box__title">+ Tambah Gambar</span>
+                        <span class="upload-box__hint">(Maks. 5 Gambar)</span>
+                    </label>
+                    <div id="previewList" class="preview-list" aria-live="polite"></div>
+                </div>
+            </form>
+
+            <aside class="notice-banner bg-yellow rounded-md shadow-card" role="note">
+                <h2 class="notice-banner__title text-base fw-bold">Sensor terlebih dahulu!</h2>
+                <p class="notice-banner__text text-sm">Tutupi informasi pribadi sebelum mengunggah gambar</p>
+            </aside>
+
+            <button type="submit" form="reportStep2Form" class="btn-primary bg-primary text-white text-base fw-semibold">
+                Lanjut
+            </button>
+        </main>
+
+        <nav class="bottom-nav bg-white" aria-label="Navigasi utama">
+            <a href="index.html" class="nav-item">
+                <img src="img/beranda.png" alt="" class="nav-item__icon">
+                <span class="text-xs fw-medium">Beranda</span>
+            </a>
+            <a href="lapor1.html" class="nav-item is-active" aria-current="page">
+                <img src="img/lapor.png" alt="" class="nav-item__icon">
+                <span class="text-xs fw-medium">Lapor</span>
+            </a>
+            <a href="galeri.html" class="nav-item">
+                <img src="img/galeri.png" alt="" class="nav-item__icon">
+                <span class="text-xs fw-medium">Galeri</span>
+            </a>
+            <a href="tertipu.html" class="nav-item">
+                <img src="img/sayatertipu.png" alt="" class="nav-item__icon">
+                <span class="text-xs fw-medium">Saya tertipu</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        const STORAGE_KEY_2 = 'looksee_lapor2';
+        const kronologiInput = document.getElementById('kronologi');
+        const buktiInput = document.getElementById('buktiInput');
+        const previewList = document.getElementById('previewList');
+        const form2 = document.getElementById('reportStep2Form');
+
+        let selectedFiles = [];
+
+        function renderPreviews(names) {
+            previewList.innerHTML = '';
+            names.forEach((name) => {
+                const item = document.createElement('span');
+                item.className = 'preview-chip';
+                item.textContent = name;
+                previewList.appendChild(item);
+            });
+        }
+
+        const saved2 = sessionStorage.getItem(STORAGE_KEY_2);
+        if (saved2) {
+            try {
+                const data2 = JSON.parse(saved2);
+                if (data2.chronology) kronologiInput.value = data2.chronology;
+                if (Array.isArray(data2.files) && data2.files.length) {
+                    selectedFiles = data2.files;
+                    renderPreviews(selectedFiles);
+                }
+            } catch (_) {
+                sessionStorage.removeItem(STORAGE_KEY_2);
+            }
+        }
+
+        buktiInput.addEventListener('change', () => {
+            const files = Array.from(buktiInput.files).slice(0, 5);
+            selectedFiles = files.map((file) => file.name);
+            renderPreviews(selectedFiles);
+        });
+
+        form2.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const fileNames = buktiInput.files.length
+                ? Array.from(buktiInput.files).slice(0, 5).map((f) => f.name)
+                : selectedFiles;
+
+            const payload2 = {
+                chronology: kronologiInput.value.trim(),
+                files: fileNames,
+                evidenceCount: fileNames.length,
+                reporter: 'Anonim'
+            };
+
+            sessionStorage.setItem(STORAGE_KEY_2, JSON.stringify(payload2));
+            window.location.href = 'lapor3.html';
+        });
+    </script>
+</body>
+</html>

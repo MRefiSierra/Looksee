@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Looksee - Edit Laporan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/utility.css" />
+  <link rel="stylesheet" href="css/editlaporan.css" />
+</head>
+<body class="bg-neutral font-outfit text-dark">
+  <div class="app-shell">
+    <!-- Top Header / Brand -->
+    <header class="topbar bg-white">
+      <a href="index.html" class="topbar__brand" aria-label="Beranda Looksee">
+        <img src="img/Brand.png" alt="Looksee" class="topbar__logo" />
+      </a>
+    </header>
+
+    <main class="report-page edit-page">
+
+      <div class="page-head">
+        <button type="button" class="icon-btn bg-primary text-white rounded-full" aria-label="Kembali" onclick="history.back()">
+          <span class="icon-btn__arrow" aria-hidden="true"></span>
+        </button>
+        <h1 class="page-head__title fw-bold text-navy">Edit laporan</h1>
+      </div>
+
+      <p class="edit-subtitle text-sm fw-regular text-dark leading-normal">
+        Pilih bagian yang ingin diubah. Anda akan diarahkan ke langkah terkait
+      </p>
+
+      <section class="bg-white rounded-lg shadow-card report-card">
+        <div class="report-card__head">
+          <div>
+            <p class="step-label">Langkah 1 dari 3</p>
+            <h2 class="card-title">Objek</h2>
+          </div>
+          <button type="button" class="btn-edit" onclick="location.href='lapor1.html'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            <span>Edit</span>
+          </button>
+        </div>
+
+        <div class="info-list">
+          <div class="info-row">
+            <span id="editTargetLabel" class="info-label">Nomor telepon</span>
+            <span id="editTargetValue" class="info-value">+62 888-4567-8910</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Kontak via</span>
+            <span id="editChannelValue" class="info-value">WhatsApp</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-lg shadow-card report-card">
+        <div class="report-card__head">
+          <div>
+            <p class="step-label">Langkah 2 dari 3</p>
+            <h2 class="card-title">Kronologi &amp; bukti</h2>
+          </div>
+          <button type="button" class="btn-edit" onclick="location.href='lapor2.html'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            <span>Edit</span>
+          </button>
+        </div>
+
+        <div class="info-list">
+          <div class="info-row">
+            <span class="info-label">Kronologi</span>
+            <span id="editKronologiValue" class="info-value">Mengaku CS online shop dan meminta kode OTP...</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Bukti</span>
+            <span id="editBuktiValue" class="info-value">2 foto</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Pelapor</span>
+            <span id="editPelaporValue" class="info-value">Anonim</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-lg shadow-card report-card">
+        <div class="report-card__head">
+          <div>
+            <p class="step-label">Langkah 3 dari 3</p>
+            <h2 class="card-title">Detail</h2>
+          </div>
+          <button type="button" class="btn-edit" onclick="location.href='lapor3.html'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            <span>Edit</span>
+          </button>
+        </div>
+
+        <div class="info-list">
+          <div class="info-row">
+            <span class="info-label">Kronologi</span>
+            <span id="editModusValue" class="info-value">Belanja online</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Tanggal</span>
+            <span id="editTanggalValue" class="info-value">20/10/2026</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Kerugian</span>
+            <span id="editKerugianValue" class="info-value">Tidak ada</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Tag pelaku</span>
+            <span id="editTagValue" class="info-value">Mengaku CS</span>
+          </div>
+        </div>
+      </section>
+
+      <button type="button" class="btn-primary bg-primary text-white rounded-md w-full text-lg fw-semibold" onclick="location.href='lapor4.html'">
+        Kembali ke tinjauan
+      </button>
+    </main>
+
+    <nav class="bottom-nav bg-white" aria-label="Navigasi utama">
+      <a href="index.html" class="nav-item">
+        <img src="img/beranda.png" alt="" class="nav-item__icon" aria-hidden="true" />
+        <span class="text-xs">Beranda</span>
+      </a>
+
+      <a href="lapor1.html" class="nav-item is-active" aria-current="page">
+        <img src="img/lapor.png" alt="" class="nav-item__icon" aria-hidden="true" />
+        <span class="text-xs fw-semibold">Lapor</span>
+      </a>
+
+      <a href="galeri.html" class="nav-item">
+        <img src="img/galeri.png" alt="" class="nav-item__icon" aria-hidden="true" />
+        <span class="text-xs">Galeri</span>
+      </a>
+
+      <a href="tertipu.html" class="nav-item">
+        <img src="img/sayatertipu.png" alt="" class="nav-item__icon" aria-hidden="true" />
+        <span class="text-xs">Saya tertipu</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function readSession(key) {
+      try {
+        const raw = sessionStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function hydrateEditSummary() {
+      const step1 = readSession('looksee_lapor1');
+      const step2 = readSession('looksee_lapor2');
+      const step3 = readSession('looksee_lapor3');
+
+      const labelMap = {
+        phone: 'Nomor telepon',
+        url: 'Tautan/Situs',
+        social: 'Akun medsos'
+      };
+
+      if (step1) {
+        if (step1.targetType && labelMap[step1.targetType]) {
+          document.getElementById('editTargetLabel').textContent = labelMap[step1.targetType];
+        }
+        if (step1.target) {
+          document.getElementById('editTargetValue').textContent = step1.target;
+        }
+        if (step1.channel) {
+          document.getElementById('editChannelValue').textContent = step1.channel;
+        }
+      }
+
+      if (step2) {
+        const kronologi = step2.chronology ?? step2.kronologi ?? step2.description;
+        if (kronologi) {
+          document.getElementById('editKronologiValue').textContent = kronologi;
+        }
+        const buktiCount = step2.evidenceCount ?? step2.filesCount ?? step2.buktiCount;
+        if (buktiCount !== undefined && buktiCount !== null && buktiCount !== '') {
+          document.getElementById('editBuktiValue').textContent =
+            typeof buktiCount === 'number' ? `${buktiCount} foto` : String(buktiCount);
+        }
+        const pelapor = step2.reporter ?? step2.pelapor;
+        if (pelapor) {
+          document.getElementById('editPelaporValue').textContent = pelapor;
+        }
+      }
+
+      if (step3) {
+        const modus = step3.modus ?? step3.chronology ?? step3.kronologi;
+        if (modus) {
+          document.getElementById('editModusValue').textContent = modus;
+        }
+        const tanggal = step3.date ?? step3.tanggal;
+        if (tanggal) {
+          document.getElementById('editTanggalValue').textContent = tanggal;
+        }
+        const kerugian = step3.loss ?? step3.kerugian;
+        if (kerugian) {
+          document.getElementById('editKerugianValue').textContent = kerugian;
+        }
+        const tag = step3.tag ?? step3.actorTag ?? step3.tagPelaku;
+        if (tag) {
+          document.getElementById('editTagValue').textContent = tag;
+        }
+      }
+    }
+
+    hydrateEditSummary();
+  </script>
+</body>
+</html>

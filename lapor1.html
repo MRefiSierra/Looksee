@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Looksee - Lapor Penipuan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/utility.css">
+    <link rel="stylesheet" href="css/lapor1.css">
+</head>
+<body class="bg-neutral font-outfit text-dark">
+    <div class="app-shell">
+        <header class="topbar bg-white">
+            <a href="index.html" class="topbar__brand" aria-label="Beranda Looksee">
+                <img src="img/Brand.png" alt="Looksee" class="topbar__logo">
+            </a>
+        </header>
+
+        <main class="report-page">
+            <div class="page-head">
+                <button type="button" class="icon-btn bg-primary text-white rounded-full" aria-label="Kembali" onclick="history.back()">
+                    <span class="icon-btn__arrow" aria-hidden="true"></span>
+                </button>
+                <h1 class="page-head__title fw-bold text-navy">Lapor Penipuan</h1>
+            </div>
+
+            <section class="stepper" aria-label="Progres laporan">
+                <p class="stepper__label fw-semibold text-navy">Langkah 1 dari 4</p>
+                <div class="stepper__track" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="4">
+                    <span class="stepper__seg is-active"></span>
+                    <span class="stepper__seg"></span>
+                    <span class="stepper__seg"></span>
+                    <span class="stepper__seg"></span>
+                </div>
+            </section>
+
+            <aside class="notice-banner bg-yellow rounded-md shadow-card" role="note">
+                <h2 class="notice-banner__title text-base fw-bold text-navy">Tanpa login, tanpa akses kontak</h2>
+                <p class="notice-banner__text text-sm text-navy">
+                    Anda cukup mengisi formulir ini. Buku kontak ponsel anda tidak kami akses.
+                </p>
+            </aside>
+
+            <form id="reportStep1Form" class="form-card bg-white rounded-lg shadow-card" novalidate>
+                <fieldset class="field-group">
+                    <legend class="field-label text-base fw-semibold text-navy">Apa yang ingin anda laporkan?</legend>
+                    <div class="chip-group" role="radiogroup" aria-label="Kategori laporan">
+                        <button type="button" class="chip is-active" data-target-type="phone" aria-pressed="true">
+                            Nomor Telepon
+                        </button>
+                        <button type="button" class="chip" data-target-type="url" aria-pressed="false">
+                            Tautan/Situs
+                        </button>
+                        <button type="button" class="chip" data-target-type="social" aria-pressed="false">
+                            Akun Medsos
+                        </button>
+                    </div>
+                </fieldset>
+
+                <div class="field-group">
+                    <label for="targetInput" class="field-label text-base fw-semibold text-navy">Cantumkan target laporan</label>
+                    <input
+                        id="targetInput"
+                        name="target"
+                        type="text"
+                        class="input-control rounded-sm"
+                        placeholder="Nomor, tautan, atau akun medsos"
+                        required
+                    >
+                </div>
+
+                <div class="field-group">
+                    <label for="channelInput" class="field-label text-base fw-semibold text-navy">Dari mana mereka menghubungi anda?</label>
+                    <input
+                        id="channelInput"
+                        name="channel"
+                        type="text"
+                        class="input-control rounded-sm"
+                        placeholder="Telepon, WhatsApp, SMS..."
+                        required
+                    >
+                </div>
+            </form>
+
+            <button type="submit" form="reportStep1Form" class="btn-primary bg-primary text-white rounded-md w-full text-lg fw-semibold">
+                Lanjut
+            </button>
+        </main>
+
+        <nav class="bottom-nav bg-white" aria-label="Navigasi utama">
+            <a href="index.html" class="nav-item">
+                <img src="img/beranda.png" alt="" class="nav-item__icon" aria-hidden="true">
+                <span class="text-xs">Beranda</span>
+            </a>
+
+            <a href="lapor1.html" class="nav-item is-active" aria-current="page">
+                <img src="img/lapor.png" alt="" class="nav-item__icon" aria-hidden="true">
+                <span class="text-xs fw-semibold">Lapor</span>
+            </a>
+
+            <a href="galeri.html" class="nav-item">
+                <img src="img/galeri.png" alt="" class="nav-item__icon" aria-hidden="true">
+                <span class="text-xs">Galeri</span>
+            </a>
+
+            <a href="tertipu.html" class="nav-item">
+                <img src="img/sayatertipu.png" alt="" class="nav-item__icon" aria-hidden="true">
+                <span class="text-xs">Saya tertipu</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'looksee_lapor1';
+        const chips = document.querySelectorAll('.chip');
+        const targetInput = document.getElementById('targetInput');
+        const channelInput = document.getElementById('channelInput');
+        const form = document.getElementById('reportStep1Form');
+        const placeholders = {
+            phone: 'Contoh: 0812xxxx atau +62812xxxx',
+            url: 'Contoh: https://situs-mencurigakan.com',
+            social: 'Contoh: @username_akun'
+        };
+
+        function selectChip(type) {
+            chips.forEach((c) => {
+                const isMatch = c.dataset.targetType === type;
+                c.classList.toggle('is-active', isMatch);
+                c.setAttribute('aria-pressed', String(isMatch));
+            });
+            if (placeholders[type]) {
+                targetInput.placeholder = placeholders[type];
+            }
+        }
+
+        chips.forEach((chip) => {
+            chip.addEventListener('click', () => {
+                selectChip(chip.dataset.targetType);
+            });
+        });
+
+        const saved = sessionStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            try {
+                const data = JSON.parse(saved);
+                if (data.targetType) selectChip(data.targetType);
+                if (data.target) targetInput.value = data.target;
+                if (data.channel) channelInput.value = data.channel;
+            } catch (_) {
+                sessionStorage.removeItem(STORAGE_KEY);
+            }
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const activeChip = document.querySelector('.chip.is-active');
+            const payload = {
+                targetType: activeChip ? activeChip.dataset.targetType : 'phone',
+                target: targetInput.value.trim(),
+                channel: channelInput.value.trim()
+            };
+
+            sessionStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            window.location.href = 'lapor2.html';
+        });
+    </script>
+</body>
+</html>
