@@ -68,7 +68,19 @@ select {
 .leading-normal { line-height: 1.4; }
 .text-center    { text-align: center; }
 
-/* ===== Utility: bentuk, posisi & bayangan ===== */
+/* ===== Utility: aksesibilitas, bentuk, posisi & bayangan ===== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 .rounded-full { border-radius: 50%; }
 .rounded-sm   { border-radius: 6px; }
 .rounded-md   { border-radius: 8px; }
@@ -149,11 +161,19 @@ select {
     width: 38px;
     height: 38px;
     border: 0;
+    outline: none;
     text-decoration: none;
     display: grid;
     place-items: center;
     cursor: pointer;
     box-shadow: 0 3px 8px rgba(32, 65, 93, 0.18);
+}
+
+.icon-btn:focus,
+.icon-btn:focus-visible,
+.icon-btn:active {
+    border: 0;
+    outline: none;
 }
 
 .icon-btn__arrow {
@@ -236,6 +256,12 @@ select {
     color: #0b2135;
 }
 
+.field-helper {
+    font-size: 0.92rem;
+    line-height: 1.38;
+    margin-bottom: 2px;
+}
+
 .input-control,
 .textarea-control {
     width: 100%;
@@ -268,6 +294,66 @@ select {
 .textarea-control:focus {
     outline: 2px solid var(--blue);
     outline-offset: 1px;
+}
+
+/* ===== Komponen Bersama: Chip Selector & Inline Add ===== */
+.chip-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.choice-chip {
+    width: 100%;
+    min-height: 40px;
+    padding: 7px 6px;
+    border-radius: 7px;
+    border: 1.5px solid var(--ring-4);
+    background: var(--white);
+    color: var(--ring-4);
+    font-size: 0.78rem;
+    font-weight: var(--medium);
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.choice-chip:hover {
+    background: rgba(121, 173, 220, 0.14);
+}
+
+.choice-chip.is-selected {
+    background: var(--primary);
+    border: 1.5px solid var(--ring-4);
+    color: var(--white);
+    font-weight: var(--semi-bold);
+}
+
+.inline-add {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.add-btn {
+    height: 42px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 7px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 4px 8px -2px rgba(32, 65, 93, 0.25);
+}
+
+.add-btn:active {
+    transform: translateY(1px);
 }
 
 /* ===== Komponen Bersama: Upload Box ===== */
@@ -388,6 +474,16 @@ select {
             0 2px 5px -1px rgba(8, 34, 56, 0.12);
     }
 
+    .chip-grid {
+        gap: 10px;
+    }
+
+    .choice-chip {
+        min-height: 42px;
+        padding: 8px 12px;
+        font-size: 0.92rem;
+    }
+
     .textarea-control {
         min-height: 132px;
     }
@@ -407,9 +503,8 @@ select {
 
     .notice-banner + .btn-primary {
         margin-top: 20px;
-        max-width: none;
-        width: 100%;
-        align-self: stretch;
+        max-width: 320px;
+        align-self: center;
     }
 
     .bottom-nav {
