@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Looksee - Lapor Penipuan (Langkah 3)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/utility.css">
+    <link rel="stylesheet" href="css/lapor3.css">
+</head>
+<body class="bg-neutral font-outfit text-dark">
+    <div class="app-shell">
+    
+        <header class="topbar bg-white">
+            <div class="topbar__brand">
+                <img src="img/Brand.png" alt="Looksee" class="topbar__logo">
+            </div>
+        </header>
+
+        <main class="report-page">
+            <div class="page-head">
+                <a href="lapor2.html" class="icon-btn bg-primary rounded-full" aria-label="Kembali ke langkah 2">
+                    <span class="icon-btn__arrow" aria-hidden="true"></span>
+                </a>
+                <h1 class="page-head__title text-navy fw-bold">Lapor Penipuan</h1>
+            </div>
+
+            <section class="stepper" aria-label="Progres laporan">
+                <p class="stepper__label text-navy fw-semibold">Langkah 3 dari 4</p>
+                <div class="stepper__track">
+                    <span class="stepper__seg is-active"></span>
+                    <span class="stepper__seg is-active"></span>
+                    <span class="stepper__seg is-active"></span>
+                    <span class="stepper__seg"></span>
+                </div>
+            </section>
+
+            <form id="reportStep3Form" class="step3-stack" novalidate>
+    
+                <section class="form-card bg-white rounded-lg shadow-card">
+                    <div class="field-group">
+                        <label for="jenisModus" class="field-label text-navy fw-semibold">Jenis modus</label>
+                        <input
+                            type="text"
+                            id="jenisModus"
+                            name="jenisModus"
+                            class="input-control"
+                            placeholder="Cth: Belanja online, Investasi, Tautan palsu"
+                        >
+                    </div>
+
+                    <div class="field-group">
+                        <label for="tanggalKejadian" class="field-label text-navy fw-semibold">Tanggal kejadian</label>
+                        <input
+                            type="text"
+                            id="tanggalKejadian"
+                            name="tanggalKejadian"
+                            class="input-control"
+                            placeholder="DD/MM/YYYY"
+                            inputmode="numeric"
+                        >
+                    </div>
+                </section>
+
+                <section class="form-card bg-white rounded-lg shadow-card" aria-labelledby="kerugianHeading">
+                    <div class="field-group">
+                        <h2 id="kerugianHeading" class="field-label text-navy fw-semibold">
+                            Kerugian <span class="fw-normal">(Opsional)</span>
+                        </h2>
+
+                        <div id="kerugianChips" class="chip-grid" role="group" aria-label="Pilihan kerugian">
+                            <button type="button" class="choice-chip is-selected" data-value="Tidak ada" aria-pressed="true">Tidak ada</button>
+                            <button type="button" class="choice-chip" data-value="Uang" aria-pressed="false">Uang</button>
+                            <button type="button" class="choice-chip" data-value="Akun/Data" aria-pressed="false">Akun/Data</button>
+                            <button type="button" class="choice-chip" data-value="Reputasi" aria-pressed="false">Reputasi</button>
+                            <button type="button" class="choice-chip" data-value="Barang" aria-pressed="false">Barang</button>
+                            <button type="button" class="choice-chip" data-value="Beban trauma" aria-pressed="false">Beban trauma</button>
+                        </div>
+
+                        <div class="inline-add">
+                            <label for="kerugianLainInput" class="sr-only">Ketik kerugian lain</label>
+                            <input
+                                type="text"
+                                id="kerugianLainInput"
+                                class="input-control"
+                                placeholder="Ketik kerugian lain"
+                            >
+                            <button type="button" id="tambahKerugianBtn" class="add-btn bg-primary text-white fw-semibold">
+                                +Tambah
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="form-card bg-white rounded-lg shadow-card" aria-labelledby="tagHeading">
+                    <div class="field-group">
+                        <h2 id="tagHeading" class="field-label text-navy fw-semibold">
+                            Tag untuk pelaku <span class="fw-normal">(Opsional)</span>
+                        </h2>
+                        <p class="field-helper text-navy">
+                            Pilih atau tulis tag yang menggambarkan perilakunya, bukan label vonis seperti &ldquo;penipu&rdquo;
+                        </p>
+
+                        <div id="tagChips" class="chip-grid" role="group" aria-label="Pilihan tag pelaku">
+                            <button type="button" class="choice-chip is-selected" data-value="Mengaku CS" aria-pressed="true">Mengaku CS</button>
+                            <button type="button" class="choice-chip" data-value="Spam telpon" aria-pressed="false">Spam telpon</button>
+                            <button type="button" class="choice-chip" data-value="Akun palsu" aria-pressed="false">Akun palsu</button>
+                            <button type="button" class="choice-chip" data-value="Hipnotis" aria-pressed="false">Hipnotis</button>
+                            <button type="button" class="choice-chip" data-value="Resi bodong" aria-pressed="false">Resi bodong</button>
+                            <button type="button" class="choice-chip" data-value="Phising" aria-pressed="false">Phising</button>
+                        </div>
+
+                        <div class="inline-add">
+                            <label for="tagSendiriInput" class="sr-only">Tambah tag sendiri</label>
+                            <input
+                                type="text"
+                                id="tagSendiriInput"
+                                class="input-control"
+                                placeholder="Tambah tag sendiri"
+                            >
+                            <button type="button" id="tambahTagBtn" class="add-btn bg-primary text-white fw-semibold">
+                                +Tambah
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <button type="submit" class="btn-primary bg-primary text-white text-base fw-semibold">
+                    Lanjut
+                </button>
+            </form>
+        </main>
+
+        <nav class="bottom-nav bg-white" aria-label="Navigasi utama">
+            <a href="index.html" class="nav-item">
+                <img src="img/beranda.png" alt="" class="nav-item__icon">
+                <span class="text-xs fw-medium">Beranda</span>
+            </a>
+            <a href="lapor1.html" class="nav-item is-active" aria-current="page">
+                <img src="img/lapor.png" alt="" class="nav-item__icon">
+                <span class="text-xs fw-medium">Lapor</span>
+            </a>
+            <a href="galeri.html" class="nav-item">
+                <img src="img/galeri.png" alt="" class="nav-item__icon">
+                <span class="text-xs fw-medium">Galeri</span>
+            </a>
+            <a href="tertipu.html" class="nav-item">
+                <img src="img/sayatertipu.png" alt="" class="nav-item__icon">
+                <span class="text-xs fw-medium">Saya tertipu</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        function setupChipGroup(containerId, inputId, buttonId, exclusiveNoneValue) {
+            const container = document.getElementById(containerId);
+            const input = document.getElementById(inputId);
+            const button = document.getElementById(buttonId);
+
+            function setSelected(chip, selected) {
+                chip.classList.toggle('is-selected', selected);
+                chip.setAttribute('aria-pressed', String(selected));
+            }
+
+            container.addEventListener('click', (e) => {
+                const chip = e.target.closest('.choice-chip');
+                if (!chip) return;
+
+                const nextState = !chip.classList.contains('is-selected');
+                setSelected(chip, nextState);
+
+                if (exclusiveNoneValue) {
+                    const chips = Array.from(container.querySelectorAll('.choice-chip'));
+                    const noneChip = chips.find((c) => c.dataset.value === exclusiveNoneValue);
+                    if (chip.dataset.value === exclusiveNoneValue && nextState) {
+                        chips.forEach((c) => {
+                            if (c !== noneChip) setSelected(c, false);
+                        });
+                    } else if (nextState && noneChip) {
+                        setSelected(noneChip, false);
+                    }
+                }
+            });
+
+            function addCustomChip() {
+                const value = input.value.trim();
+                if (!value) return;
+
+                const existing = Array.from(container.querySelectorAll('.choice-chip')).find(
+                    (c) => c.dataset.value.toLowerCase() === value.toLowerCase()
+                );
+
+                if (existing) {
+                    setSelected(existing, true);
+                    existing.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'choice-chip is-selected';
+                    chip.dataset.value = value;
+                    chip.setAttribute('aria-pressed', 'true');
+                    chip.textContent = value;
+                    container.appendChild(chip);
+                }
+
+                if (exclusiveNoneValue) {
+                    const noneChip = Array.from(container.querySelectorAll('.choice-chip')).find(
+                        (c) => c.dataset.value === exclusiveNoneValue
+                    );
+                    if (noneChip) setSelected(noneChip, false);
+                }
+
+                input.value = '';
+                input.focus();
+            }
+
+            button.addEventListener('click', addCustomChip);
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addCustomChip();
+                }
+            });
+        }
+
+        setupChipGroup('kerugianChips', 'kerugianLainInput', 'tambahKerugianBtn', 'Tidak ada');
+        setupChipGroup('tagChips', 'tagSendiriInput', 'tambahTagBtn', null);
+
+        document.getElementById('reportStep3Form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            window.location.href = 'lapor4.html';
+        });
+    </script>
+</body>
+</html>
